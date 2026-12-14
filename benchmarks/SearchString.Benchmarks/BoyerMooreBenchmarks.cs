@@ -26,15 +26,15 @@ public class BoyerMooreBenchmarks
     public int[] ExtensionFindAll() => _text.FindAll(_pattern);
 
     [Benchmark]
-    public int StringIndexOfOrdinal()
+    public int[] StringIndexOfOrdinal()
     {
-        int count = 0;
+        var positions = new List<int>();
         int index = -1;
 
         while ((index = _text.IndexOf(_pattern, index + 1, StringComparison.Ordinal)) >= 0)
-            count++;
+            positions.Add(index);
 
-        return count;
+        return positions.ToArray();
     }
 
     private static string CreateText(int length)
